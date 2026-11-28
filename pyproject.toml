@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sleetforge"
+version = "0.1.0"
+description = "Compile one image into a cohesive Linux desktop color system"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sleetforge contributors" }]
+dependencies = []
+
+[project.scripts]
+sleetforge = "sleetforge.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sleetforge = ["web/*.html", "web/*.css", "web/*.js", "web/*.svg"]

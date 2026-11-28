@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="studio-token" content="__STUDIO_TOKEN__">
+  <meta name="color-scheme" content="light">
+  <title>Sleetforge Studio / Theme Fitting Room</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Sleetforge Studio home">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 33 30H3L18 3Z M18 14 25 27H11L18 14Z M18 0V7 M2 18H9 M27 18H34"/></svg>
+      <span>Sleetforge<span class="brand-studio">STUDIO</span></span>
+    </a>
+    <div class="header-meta"><span class="local-badge"><i></i> LOCAL SESSION</span><span class="version">v0.1 / fitting room</span></div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">YOUR DESKTOP. A DIFFERENT ATMOSPHERE.</p>
+        <h1 id="page-title">Find your <em>signal.</em></h1>
+        <p class="intro-copy">Satu wallpaper. Tiga arah visual. Coba sampai cocok,<br class="desktop-break"> lalu bawa pulang tema buat desktop lu.</p>
+      </div>
+      <div class="intro-note"><span class="note-symbol">↗</span><p>A fitting room,<br><strong>not a leap of faith.</strong></p><span class="note-rule"></span><small>Preview dulu. Export nanti.<br>Desktop tetap seperti semula.</small></div>
+    </section>
+
+    <div class="workspace">
+      <aside class="source-panel panel" aria-labelledby="source-title">
+        <div class="section-label"><span>01 / THE SOURCE</span><span class="tiny-mark">＋</span></div>
+        <h2 id="source-title">Mulai dari gambar.</h2>
+        <label id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Pilih atau drop wallpaper">
+          <input id="wallpaper" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+          <svg class="upload-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 32v8h32v-8M24 30V8m-8 8 8-8 8 8"/></svg>
+          <strong>Drop a little inspiration.</strong><span>atau klik untuk pilih wallpaper</span><small>PNG, JPG, WEBP · MAKS. 12 MiB</small>
+        </label>
+        <div class="source-info" id="source-info"><span class="source-dot"></span><span id="filename">Belum ada gambar dipilih</span><button id="clear-image" type="button" aria-label="Hapus pilihan gambar" hidden>×</button></div>
+        <button id="sample-button" class="sample-button" type="button"><img src="/sample.png" alt="Sampel pegunungan es"><span>Belum punya wallpaper?<strong>Coba Glacial Pass <span aria-hidden="true">↗</span></strong></span></button>
+        <div class="input-group"><label for="theme-name">NAMA TEMA</label><input id="theme-name" type="text" maxlength="48" value="Untitled Signal" spellcheck="false" autocomplete="off"></div>
+        <div class="seed-heading"><label class="toggle-label" for="seed-lock"><input id="seed-lock" type="checkbox"><span class="switch" aria-hidden="true"></span><span>Kunci warna utama</span></label><span class="hint-dot" title="Mengunci arah hue utama di ketiga variasi; warna UI tetap disesuaikan agar terbaca.">?</span></div>
+        <div class="seed-controls" id="seed-controls" hidden><input id="seed-picker" type="color" value="#70c8cf" aria-label="Pilih warna utama"><label for="seed-value" class="sr-only">Warna utama hexadecimal</label><input id="seed-value" type="text" value="#70C8CF" maxlength="7" spellcheck="false"><span>HUE SEED</span></div>
+        <button class="primary-button" id="generate-button" type="button" disabled><span id="generate-label">Find my palette</span><span id="generate-arrow" aria-hidden="true">↗</span></button>
+        <p class="privacy-note"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 8h10v8H4V8Zm2 0V5a3 3 0 0 1 6 0v3"/></svg>Diproses di komputer lu. Tidak ada cloud.</p>
+      </aside>
+
+      <section class="preview-panel panel" aria-labelledby="preview-title">
+        <div class="preview-header"><div class="section-label"><span>02 / TRY IT ON</span></div><span class="live-label" id="live-label">DEMO / BELUM DIGENERATE</span></div>
+        <div class="preview-title-row"><h2 id="preview-title">Glacial Signal</h2><div class="view-tabs" role="group" aria-label="Pilih tampilan preview"><button class="active" type="button" data-view="desktop" aria-pressed="true">Desktop</button><button type="button" data-view="terminal" aria-pressed="false">Terminal</button><button type="button" data-view="code" aria-pressed="false">Code</button></div></div>
+        <div class="desktop-canvas" id="desktop-canvas" data-view="desktop">
+          <img class="canvas-wallpaper" id="canvas-wallpaper" src="/sample.png" alt="Wallpaper pada preview tema">
+          <div class="canvas-tint"></div>
+          <div class="mock-bar"><span class="mock-workspaces"><b>◈</b><i></i><i></i><i></i></span><span class="mock-date">MON, 23 NOV <b>09:41</b></span><span class="mock-stats">cpu 12% <span>●</span> 87%</span></div>
+          <div class="landscape-label"><span>GLACIAL PASS / FIELD STUDY 001</span><strong>Somewhere<br>between stillness<br>and a new beginning.</strong></div>
+          <div class="mock-window">
+            <div class="mock-window-top"><span class="traffic-lights"><i></i><i></i><i></i></span><span id="window-label">kitty / sleetforge</span><span class="window-corner">↗</span></div>
+            <div class="terminal-content"><div class="terminal-user">studio <span>at</span> sleetforge <span>in</span> ~</div><p><span class="prompt-arrow">❯</span> a desktop that feels like <em>you.</em></p><div class="terminal-output"><span>theme</span><b id="terminal-theme">glacial-signal</b><span>palette</span><div class="terminal-swatches" id="terminal-swatches"></div><span>status</span><b class="status-ready">ready to explore</b></div><p class="terminal-command"><span class="prompt-arrow">❯</span> <span class="cursor-block"></span></p></div>
+            <div class="code-content" hidden><div><span class="line-no">01</span><span class="code-comment">// one palette, every surface</span></div><div><span class="line-no">02</span><span class="code-keyword">const</span> theme = <span class="code-string">"<span id="code-theme">glacial-signal</span>"</span>;</div><div><span class="line-no">03</span></div><div><span class="line-no">04</span><span class="code-keyword">function</span> <span class="code-function">findYourSignal</span>() {</div><div><span class="line-no">05</span>  <span class="code-keyword">return</span> {</div><div><span class="line-no">06</span>    primary: <span class="code-string" id="code-primary">"#9CD7D2"</span>,</div><div><span class="line-no">07</span>    mood: <span class="code-string">"a little more you"</span></div><div><span class="line-no">08</span>  };</div><div><span class="line-no">09</span>}</div></div>
+          </div>
+          <div class="mock-notification"><span class="notification-icon">✦</span><div><b>A little clarity.</b><p>Your next desktop is taking shape.</p></div><small>NOW</small></div>
+          <div class="canvas-bottom"><span id="canvas-preset">ICY GLASS / VISUAL MOCKUP</span><span>NO SETTINGS CHANGED <i></i></span></div>
+          <div class="processing-overlay" id="processing-overlay" hidden><span class="spinner"></span><strong>Finding the signal…</strong><span>Extracting colors. Fitting seven surfaces.</span></div>
+        </div>
+        <div class="palette-heading"><span>THE COLOR STORY</span><span id="contrast-badge">DEMO PALETTE</span></div>
+        <div class="palette-strip" id="palette-strip" aria-label="Warna palette; klik untuk salin kode warna"></div>
+        <p class="preview-footnote">Ini mockup visual, bukan screenshot aplikasi asli. Transparansi dan font bisa berbeda saat dipasang.</p>
+      </section>
+
+      <aside class="direction-panel panel" aria-labelledby="direction-title">
+        <div class="section-label"><span>03 / YOUR DIRECTION</span><span>↙</span></div>
+        <h2 id="direction-title">Same image.<br> Different feeling.</h2>
+        <p class="direction-copy">Pilih suasananya. Warna dasar tetap satu keluarga.</p>
+        <div class="preset-list" id="preset-list" role="group" aria-label="Pilih variasi tema"></div>
+        <div class="export-box"><span class="section-label">TAKE IT WITH YOU</span><div class="export-meta"><strong>7 surfaces.<br>One signal.</strong><span class="export-icon" aria-hidden="true">↗</span></div><p>DMS · Kitty · OpenCode · btop<br>Starship · Hyprland · Fastfetch</p><button id="export-button" class="export-button" type="button" disabled><span>Export theme .zip</span><span aria-hidden="true">↓</span></button><button id="files-button" class="files-button" type="button" disabled>Lihat isi paket <span>＋</span></button><div id="file-list" hidden></div><small>Config saja. Tidak menyertakan wallpaper.<br>Tidak memasang apa pun ke desktop.</small></div>
+      </aside>
+    </div>
+    <div class="status-line" id="status-line" role="status" aria-live="polite"><span class="status-mark">○</span><span id="status-text">Pilih wallpaper atau coba sampel untuk memulai.</span></div>
+    <footer><span>SLEETFORGE STUDIO <b>/</b> A THEME FITTING ROOM</span><span>Made for the desktop you actually live in.</span><span>LOCAL-FIRST. ALWAYS.</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
